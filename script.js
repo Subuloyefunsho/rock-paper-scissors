@@ -19,10 +19,10 @@ function getHumanChoice(callback) {
   const selectionBtns = document.querySelectorAll('.selectionBtn');
 
   for (let i = 0; i < selectionBtns.length; i++) {
-    const selectedBtn = selectionBtns[i];
-    let btnText = selectedBtn.textContent.trim();
+    const selectedButton = selectionBtns[i];
+    let btnText = selectedButton.textContent.trim();
 
-    selectedBtn.addEventListener('click', () => {
+    selectedButton.addEventListener('click', () => {
         if(humanSCore === 5 || computerScore === 5){
             return
         }
@@ -39,12 +39,7 @@ function getHumanChoice(callback) {
     });
   }
 }
-/*
-let getHumanChoice = () => {
-    let choice = prompt("Enter your choice", "");
-    return choice.toLowerCase();
-}
-*/
+
 let humanSCore = 0;
 let computerScore = 0;
 const humanSCoreBoard = document.querySelector('.humanScore');
