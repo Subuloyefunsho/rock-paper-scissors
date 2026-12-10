@@ -1,0 +1,10 @@
+.selection {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+.scoreBoard{
+    display: flex;
+    flex-direction: row;
+    column-gap: 30px;
+}

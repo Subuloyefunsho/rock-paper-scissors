@@ -1,4 +1,3 @@
-
 // get computer choice
 
 let getComputerChoice = () => {
@@ -16,31 +15,56 @@ let getComputerChoice = () => {
 
 // get human choice
 
+function getHumanChoice(callback) {
+  const selectionBtns = document.querySelectorAll('.selectionBtn');
+
+  for (let i = 0; i < selectionBtns.length; i++) {
+    const selectedBtn = selectionBtns[i];
+    let btnText = selectedBtn.textContent.trim();
+
+    selectedBtn.addEventListener('click', () => {
+        if(humanSCore === 5 || computerScore === 5){
+            return
+        }
+        let selected = "";
+        if (btnText === "Rock") {
+            selected = "rock";
+        } else if (btnText === "Paper") {
+            selected = "paper";
+        } else if (btnText === "Scissors") {
+            selected = "scissors";
+        }
+
+      callback(selected); // Passes 'selected' out to whatever function you gave it
+    });
+  }
+}
+/*
 let getHumanChoice = () => {
     let choice = prompt("Enter your choice", "");
     return choice.toLowerCase();
 }
-
+*/
 let humanSCore = 0;
 let computerScore = 0;
-let gameCount = 0;
+const humanSCoreBoard = document.querySelector('.humanScore');
+const computerScoreBoard = document.querySelector('.computerScore');
+const winLoseMessage = document.querySelector('.winLose');
 
 
 
 // Determine who win function
 
-let playRound = (humanChoice, computerChoice) => {
-
-    const humanSelection = getHumanChoice();
+let playRound = (humanSelection) => {
     const computerSelection = getComputerChoice();
      if(
         (computerSelection === "rock" && humanSelection === "scissors") || 
         (computerSelection === "paper" && humanSelection === "rock") || 
         (computerSelection === "scissors" && humanSelection === "paper"))
     {
-        console.log(`You loose! ${computerSelection} beats ${humanSelection}`)
+        console.log(`You loose! ${computerSelection} beats ${humanSelection}`);
+        winLoseMessage.textContent =  `You loose! You chose: ${humanSelection}, computer chose: ${computerSelection}`;
         computerScore += 1;
-        gameCount +=1;
         console.log(`computer score is: ${computerScore}  human score is: ${humanSCore}`);
 
     } else if(
@@ -48,38 +72,37 @@ let playRound = (humanChoice, computerChoice) => {
         (humanSelection === "paper" && computerSelection === "rock") || 
         (humanSelection === "scissors" && computerSelection === "paper"))
     {
-        console.log(`You win! ${humanSelection} beats ${computerSelection}`)
+        console.log(`You win! ${humanSelection} beats ${computerSelection}`);
+        winLoseMessage.textContent =  `You win! You chose: ${humanSelection}, computer chose: ${computerSelection}`;
         humanSCore +=1;
-        gameCount +=1;
         console.log(`computer score is: ${computerScore}  human score is: ${humanSCore}`);
     } else{
-        gameCount +=1;
-        console.log(`it is a draw! computer score is: ${computerScore}  human score is: ${humanSCore}`)
+        winLoseMessage.textContent = `it is a draw! You both chose the same thing.`;
+        console.log(`it is a draw! computer score is: ${computerScore}  human score is: ${humanSCore}`);
     }
+    humanSCoreBoard.textContent = `Your score is: ${humanSCore}`;
+    computerScoreBoard.textContent = `Computer score is: ${computerScore}`;
+    getWinner();
 }
-
-// Limit number of games to 5
-
-let playGame = () => {
-    if(gameCount >= 5 || computerScore == 3 || humanSCore == 3){
-       return gameCount;
-    }
-    playRound(getHumanChoice, getComputerChoice);
-    return playGame();
-}
-playGame();
-console.log(`total game is: ${gameCount}`);
 
 
 // Winner message
 
 let getWinner = () => {
-    if((gameCount == 5 && (computerScore > humanSCore)) || computerScore == 3){
-        console.log(`You lose! Computer is the winner`);
-    } else if((gameCount == 5 && (humanSCore > computerScore)) || humanSCore == 3){
-        console.log(`Congratulations! You won`);
-    } else{
-        console.log(`It's a draw`);
+    const finalMessage = document.createElement('P')
+    
+        if(humanSCore === 5){
+            finalMessage.textContent = `Congratulations! You are the overall winner. You scored ${humanSCore}, while computer scored ${computerScore}.`;
+            finalMessage.style.color = "green";
+            winLoseMessage.remove();
+            console.log(`Congratulations! You are the winner. You scored ${humanSCore}, while computer scored ${computerScore}.`);
+        }else if(computerScore === 5){
+            finalMessage.textContent = `Computer is the overall winner. You scored ${humanSCore}, while computer scored ${computerScore}.`;
+            finalMessage.style.color = "red";
+            winLoseMessage.remove();
+            console.log(`Computer wins. You scored ${humanSCore}, while computer scored ${computerScore}.`)
+        }
+    document.body.appendChild(finalMessage);
+
     }
-}
-getWinner();
+getHumanChoice(playRound);
